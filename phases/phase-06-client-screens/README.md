@@ -27,7 +27,7 @@ A home page that shows everything, pages for projects, experience and skills, an
 - [x] Download CV: `components/common/cv-download-button/` and `services/site/cv-download/`; the button shows a spinner and stays disabled while the PDF in `public/files/cv/` is fetched, and falls back to opening the file if the fetch fails
 - [x] Duck Street added as an early project (`constants/projects/data/duck-street.constants.ts`) with screenshots of the live game
 - [x] Studium added as a full-stack platform (`constants/projects/data/studium.constants.ts`) with its live site and the five screenshots from its repository
-- [x] Experience timeline (`components/experience/`, data in `constants/experience/`, periods in `utilities/experience/period/`): a horizontal line of stops, oldest first, showing the CV's dates; selecting a stop (click, arrow, Home or End keys) shows its card with the CV's lines, the length and skills; the current role is selected first and pulses; on phones the line scrolls inside its own box
+- [x] Experience timeline (`components/experience/`, data in `constants/experience/`, periods in `utilities/experience/period/`): a horizontal line of stops, oldest first, showing the CV's dates; selecting a stop (click, arrow, Home or End keys) shows its card with the CV's lines, the length and skills; the current role is selected first and pulses (with no current role, the latest entry is selected first); on phones the line scrolls inside its own box
 - [x] Lengths count the months elapsed (Sep 2024 – Sep 2025 is 1 yr; Oct 2023 – Jan 2024 is 3 mos)
 - [x] Header links open their own pages: `/projects`, `/experience` and `/skills` show one section each, `/` shows everything; the active link is highlighted and each page sets its tab title (project pages through `middlewares/resolvers/projects/project-title.resolver.ts`)
 - [x] Skills (`components/skills/skills-section/`, data in `constants/skills/` copied from the CV): core strengths highlighted, then languages, frameworks, databases, tools and spoken languages; on `/skills` and on the home page
@@ -58,6 +58,7 @@ A home page that shows everything, pages for projects, experience and skills, an
 | Command palette | Fresh browser tab: Ctrl + K, typed "spring", Enter; header at 375px | Found CareTrack and Fun Travels Tour, opened CareTrack and closed; header fits inside the margin on 2026-11-06 |
 | Live site | Browser on the live URL after #24 | Every check above holds; no console errors on 2026-11-06 |
 | Unit tests | `npm test -- --watch=false` | 68 passed, exit code 0 on 2026-11-06 |
+| Safeway role ended | Experience constants and timeline spec; `npx ng test --watch=false`; `npx ng build` | Safeway Nov 2025 – Dec 2026 with past-tense lines, no current role, timeline opens on the latest entry; 117 passed and build succeeded on 2026-12-01; site CV PDF not yet replaced |
 
 ## Risks and open questions
 - Scroll-reveal on cards uses CSS scroll-driven animations; browsers without them (Firefox today) show the cards without the effect.
