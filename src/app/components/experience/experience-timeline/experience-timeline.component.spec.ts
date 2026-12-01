@@ -24,9 +24,10 @@ describe('ExperienceTimelineComponent', () => {
     return { fixture, stops, detailsTitle };
   };
 
-  it('shows one stop per entry and opens on the current role', async () => {
+  it('shows one stop per entry and opens on the current role, or the latest entry when there is none', async () => {
     const { stops, detailsTitle } = await render();
-    const current = EXPERIENCE.findIndex((entry) => entry.end === null);
+    const ongoing = EXPERIENCE.findIndex((entry) => entry.end === null);
+    const current = ongoing >= 0 ? ongoing : EXPERIENCE.length - 1;
     expect(stops()).toHaveLength(EXPERIENCE.length);
     expect(stops()[current].getAttribute('aria-selected')).toBe('true');
     expect(detailsTitle()).toBe(EXPERIENCE[current].title);
