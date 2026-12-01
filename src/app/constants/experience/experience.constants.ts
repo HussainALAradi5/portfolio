@@ -71,10 +71,10 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     organization: 'Safeway Express Cargo Logistic',
     location: BAHRAIN,
     start: { year: 2025, month: 11 },
-    end: null,
+    end: { year: 2026, month: 12 },
     achievements: [
-      'Developing and maintaining full-stack features using Next.js and ASP.NET (C#).',
-      'Building responsive, high-performance web interfaces and RESTful backend services.',
+      'Developed and maintained full-stack features using Next.js and ASP.NET (C#).',
+      'Built responsive, high-performance web interfaces and RESTful backend services.',
     ],
     skills: ['Next.js', 'ASP.NET', 'C#', 'REST APIs'],
   },
