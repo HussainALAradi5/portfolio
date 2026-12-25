@@ -4,7 +4,7 @@ import { UI_TEXT } from '../../../constants/common/ui-text.constants';
 import { SKILL_GROUPS } from '../../../constants/skills/skills.constants';
 import { SectionHeadingComponent } from '../../common/section-heading/section-heading.component';
 
-/** The CV's skills in groups, core strengths first and highlighted. */
+/** The CV's skills in the CV's groups. */
 @Component({
   selector: 'app-skills-section',
   imports: [NgIcon, SectionHeadingComponent],

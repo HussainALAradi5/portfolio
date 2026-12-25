@@ -14,7 +14,7 @@ Personal portfolio of **Hussain Al Aradi**, Software Engineer. It shows eleven p
 | **Projects** (`/projects`) | Full-stack, Desktop and Games filters, sorted newest, oldest or by type, as a grid (the default) or a timeline grouped by year or type; the choice is remembered |
 | **Project page** (`/projects/<slug>`) | Overview, what it does, tech stack by layer, repositories, live links and a screenshot gallery that opens full screen |
 | **Experience** (`/experience`) | A horizontal timeline of work, education and certificates; selecting a stop shows what I did there, the dates and the length |
-| **Skills** (`/skills`) | The CV's skills in groups, core strengths first |
+| **Skills** (`/skills`) | The CV's skills in the CV's groups |
 
 Also on every page:
 

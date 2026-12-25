@@ -17,7 +17,6 @@ describe('SkillsSectionComponent', () => {
     expect(element.querySelectorAll('article')).toHaveLength(SKILL_GROUPS.length);
     const skillCount = SKILL_GROUPS.reduce((total, group) => total + group.skills.length, 0);
     expect(element.querySelectorAll('li.skill')).toHaveLength(skillCount);
-    expect(element.querySelector('article.is-core')?.textContent).toContain(SKILL_GROUPS[0].skills[0].name);
     expect(element.textContent).toContain('Native');
   });
 });
