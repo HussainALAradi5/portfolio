@@ -6,6 +6,4 @@ export interface SkillGroup {
   title: string;
   icon: AppIconName;
   skills: readonly Skill[];
-  /** Shown first and highlighted. */
-  isCore?: boolean;
 }
