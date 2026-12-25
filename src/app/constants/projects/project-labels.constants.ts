@@ -17,6 +17,7 @@ export const TECH_LAYER_ORDER: readonly TechLayer[] = [
   TechLayer.Frontend,
   TechLayer.Backend,
   TechLayer.Mobile,
+  TechLayer.Desktop,
   TechLayer.Data,
   TechLayer.Security,
 ];
@@ -25,12 +26,14 @@ export const TECH_LAYER_LABELS: Record<TechLayer, string> = {
   [TechLayer.Frontend]: 'Frontend',
   [TechLayer.Backend]: 'Backend',
   [TechLayer.Mobile]: 'Mobile',
+  [TechLayer.Desktop]: 'Desktop',
   [TechLayer.Data]: 'Data',
   [TechLayer.Security]: 'Auth and security',
 };
 
 export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
   [ProjectStatus.Live]: 'Live demo',
+  [ProjectStatus.Released]: 'Released',
   [ProjectStatus.InProgress]: 'In progress',
   [ProjectStatus.Completed]: 'Completed',
 };
@@ -38,6 +41,7 @@ export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
 /** Badge style per status, shared by the card and the detail page. */
 export const PROJECT_STATUS_BADGE_VARIANTS: Record<ProjectStatus, BadgeVariants['variant']> = {
   [ProjectStatus.Live]: 'default',
+  [ProjectStatus.Released]: 'default',
   [ProjectStatus.InProgress]: 'outline',
   [ProjectStatus.Completed]: 'secondary',
 };

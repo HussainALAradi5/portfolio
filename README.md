@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of **Hussain Al Aradi**, Software Engineer. It shows ten projects with screenshots, tech stacks, repositories and live demos, my experience and skills as they appear on my CV, and a downloadable CV. Built with **Angular 21**, **Spartan UI** (helm components on `@spartan-ng/brain`) and **Tailwind CSS 4**, in light and dark themes.
+Personal portfolio of **Hussain Al Aradi**, Software Engineer. It shows eleven projects with screenshots, tech stacks, repositories and live demos, my experience and skills as they appear on my CV, and a downloadable CV. Built with **Angular 21**, **Spartan UI** (helm components on `@spartan-ng/brain`) and **Tailwind CSS 4**, in light and dark themes.
 
 **Live:** https://hussainalaradi5.github.io/portfolio/
 
@@ -11,7 +11,7 @@ Personal portfolio of **Hussain Al Aradi**, Software Engineer. It shows ten proj
 | Page | What it shows |
 | --- | --- |
 | **Home** (`/`) | Everything at once: the hero (Download CV, GitHub, LinkedIn, Email and project totals), projects, experience and skills |
-| **Projects** (`/projects`) | Full-stack platforms and Games filters, sorted newest, oldest or by type, as a grid (the default) or a timeline grouped by year or type; the choice is remembered |
+| **Projects** (`/projects`) | Full-stack, Desktop and Games filters, sorted newest, oldest or by type, as a grid (the default) or a timeline grouped by year or type; the choice is remembered |
 | **Project page** (`/projects/<slug>`) | Overview, what it does, tech stack by layer, repositories, live links and a screenshot gallery that opens full screen |
 | **Experience** (`/experience`) | A horizontal timeline of work, education and certificates; selecting a stop shows what I did there, the dates and the length |
 | **Skills** (`/skills`) | The CV's skills in groups, core strengths first |
@@ -46,6 +46,7 @@ Also on every page:
 
 | Project | Stack | Status |
 | --- | --- | --- |
+| CopyHare | Rust, Tauri 2, React 19, SQLite | Released (Windows download) |
 | CareTrack | Spring Boot 4, Angular 21, Flutter, PostgreSQL, Keycloak | In progress |
 | e-Clinic | Laravel 12, Angular 21, Flutter, PostgreSQL | Live demo, Android APK |
 | Fun Travels Tour | Spring Boot 3.5, Next.js 16, Expo, PostgreSQL | Live demo, Android APK |
