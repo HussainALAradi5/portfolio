@@ -11,6 +11,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       { name: 'Java' },
       { name: 'JavaScript' },
       { name: 'TypeScript' },
+      { name: 'Rust' },
       { name: 'Python' },
       { name: 'PHP' },
       { name: 'C++' },
