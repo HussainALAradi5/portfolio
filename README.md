@@ -10,7 +10,7 @@ Personal portfolio of **Hussain Al Aradi**, Software Engineer. It shows eleven p
 
 | Page | What it shows |
 | --- | --- |
-| **Home** (`/`) | Everything at once: the hero (Download CV, GitHub, LinkedIn, Email and project totals), projects, experience and skills |
+| **Home** (`/`) | Everything at once: the hero (Download CV, GitHub, LinkedIn, Email and project totals), the six projects on my CV with a button to all of them, experience and skills |
 | **Projects** (`/projects`) | Full-stack, Desktop and Games filters, sorted newest, oldest or by type, as a grid (the default) or a timeline grouped by year or type; the choice is remembered |
 | **Project page** (`/projects/<slug>`) | Overview, what it does, tech stack by layer, repositories, live links and a screenshot gallery that opens full screen |
 | **Experience** (`/experience`) | A horizontal timeline of work, education and certificates; selecting a stop shows what I did there, the dates and the length |
@@ -23,7 +23,7 @@ Also on every page:
 - **Motion** from one set of tokens in `src/styles.css`: page transitions, hero entrance and counting numbers, sections that fade up as they scroll into view, a highlight that glides between the project filters while the cards rise in one after another, the timeline fill, button presses, arrows that lean on hover and the sun/moon toggle. All of it turns off under the system's reduce-motion setting.
 - **Feedback**: images show a shimmering skeleton until they load, and a short toast at the top right confirms actions such as a CV download or a copied email address, and explains what happened when one fails.
 - **Touch-friendly**: on touch screens every button is at least 44 by 44 px.
-- **Link previews**: shared links show a card with my name, title and core stack on LinkedIn, WhatsApp, X and Slack.
+- **Link previews**: a shared project link shows that project's name, tagline and cover on LinkedIn, WhatsApp, X and Slack; other links show a card with my name, title and core stack.
 - Every action appears once: CV, GitHub, LinkedIn and Email live in the hero, and the header only navigates.
 
 ## Screenshots
@@ -49,7 +49,7 @@ Also on every page:
 | CopyHare | Rust, Tauri 2, React 19, SQLite | Released (Windows download) |
 | CareTrack | Spring Boot 4, Angular 21, Flutter, PostgreSQL, Keycloak | In progress |
 | e-Clinic | Laravel 12, Angular 21, Flutter, PostgreSQL | Live demo, Android APK |
-| Fun Travels Tour | Spring Boot 3.5, Next.js 16, Expo, PostgreSQL | Live demo, Android APK |
+| Fun Travels Tour | Spring Boot 3.5, Next.js 16, Expo, PostgreSQL | Live demo |
 | Books Build Minds | Flask, Next.js 16, Flutter, PostgreSQL | Completed |
 | TaskFlow | Express 5, Angular 21, MongoDB | Live demo |
 | Videos Waves | Express 5, Next.js 16, Flutter, MongoDB | Live demo, Android APK |
@@ -66,7 +66,7 @@ npm start                    # http://localhost:4200
 npm test -- --watch=false    # unit tests (Vitest)
 npm run lint                 # ESLint with Angular and template accessibility rules
 npm run format:check         # Prettier (npm run format to fix)
-npm run build                # output: dist/portfolio/browser
+npm run build                # output: dist/portfolio/browser, with a page per route, link previews and sitemap.xml
 npm run images:optimize      # new PNG/JPG project screenshots to WebP + thumbnails
 npm run screenshots          # README screenshots in docs/screenshots (starts and stops its own server)
 npm run og:render            # link-preview card: public/og-image.png
@@ -108,7 +108,7 @@ public/
 ├── files/cv/               the CV behind Download CV
 ├── images/projects/        screenshots per project: <name>.webp and <name>.thumb.webp
 └── og-image.png, favicon.*, apple-touch-icon.png
-scripts/                    images (optimizer), screenshots (README), og (preview card), icons (favicon.ico)
+scripts/                    pages (a file per route, link previews, sitemap), images (optimizer), screenshots (README), og (preview card), icons (favicon.ico)
 docs/screenshots/           README screenshots
 phases/                     project phases with status and verification
 ```
@@ -119,7 +119,7 @@ Each utility, service and interactive component has a spec next to it.
 
 1. Add PNG or JPG screenshots under `public/images/projects/<slug>/` and run `npm run images:optimize`.
 2. Create `src/app/constants/projects/data/<slug>.constants.ts` following an existing file; point screenshots at the `.webp` files.
-3. Add it to `PROJECTS` in `src/app/constants/projects/projects.constants.ts` (array order is display order). It appears in search automatically.
+3. Add it to `PROJECTS` in `src/app/constants/projects/projects.constants.ts` (array order is display order). It appears in search, the sitemap and link previews automatically. To show it on the home page, add it to `FEATURED_PROJECTS` in `featured-projects.constants.ts` next to it.
 4. If it uses a new Lucide icon, register it in `APP_ICONS` in `src/app/constants/ui/icons.constants.ts`; an unregistered name fails the build.
 
 Repository links are built from the repository name. Mark private repositories with `isPrivate: true`; they show "Private repository" instead of a link.
@@ -138,7 +138,7 @@ The site follows the CV, so change them together:
 
 Live at **https://hussainalaradi5.github.io/portfolio/**.
 
-`.github/workflows/deploy.yml` runs on every push to `master` (or by hand from the Actions tab): it installs, checks formatting and lint, runs the unit tests, builds with `--base-href /portfolio/`, copies `index.html` to `404.html` so deep links such as `/portfolio/experience` load the app, and deploys to Pages. A formatting or lint error, or a failing test, stops the deploy.
+`.github/workflows/deploy.yml` runs on every push to `master` (or by hand from the Actions tab): it installs, checks formatting and lint, runs the unit tests, builds with `--base-href /portfolio/`, copies `index.html` to `404.html` so unknown addresses show the Page not found screen, and deploys to Pages. After every `npm run build`, `scripts/pages/build-pages.mjs` writes a real `index.html` per route with its own title, description and preview picture, so direct links answer 200 and search engines can index them. A formatting or lint error, or a failing test, stops the deploy.
 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 

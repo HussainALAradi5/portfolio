@@ -31,7 +31,7 @@ import { SectionHeadingComponent } from '../../common/section-heading/section-he
 import { ProjectCardComponent } from '../project-card/project-card.component';
 import { ProjectTimelineComponent } from '../project-timeline/project-timeline.component';
 
-/** Filterable, sortable projects as a grid or a timeline, shown on the home page and on its own on the projects page. */
+/** Filterable, sortable projects as a grid or a timeline, shown on the projects page. */
 @Component({
   selector: 'app-projects-section',
   imports: [NgIcon, HlmTabsImports, SectionHeadingComponent, ProjectCardComponent, ProjectTimelineComponent],

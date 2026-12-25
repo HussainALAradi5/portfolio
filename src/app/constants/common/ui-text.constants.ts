@@ -32,6 +32,7 @@ export const UI_TEXT = {
     filterLabel: 'Filter projects',
     empty: 'No projects match this filter.',
     viewDetails: 'View details',
+    seeAll: 'See all',
     repositories: 'repositories',
     repository: 'repository',
     project: 'project',

@@ -33,7 +33,10 @@ const OPEN_PALETTE = `
   input.dispatchEvent(new Event('input'));`;
 const OPEN_LIGHTBOX = `document.querySelector('app-project-gallery button.preview').click();`;
 /** Shows a past role rather than the default current one. */
-const SELECT_ODOO_STOP = `document.querySelectorAll('app-experience-timeline [role="tab"]')[2].click();`;
+const SELECT_ODOO_STOP = `
+  [...document.querySelectorAll('app-experience-timeline [role="tab"]')]
+    .find((stop) => stop.textContent.includes('Odoo Developer'))
+    .click();`;
 
 const SHOTS = [
   { name: 'home-light', path: '/', scheme: 'light', device: DESKTOP, height: 1384 },

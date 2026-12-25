@@ -1,0 +1,18 @@
+<section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+  <app-section-heading [heading]="text.projects.title" [subtitle]="text.projects.subtitle" />
+
+  <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    @for (project of projects; track project.slug; let index = $index) {
+      <div class="grid" [style.view-transition-name]="transitionName(project.slug)">
+        <app-project-card [project]="project" [eager]="index < eagerCoverCount" />
+      </div>
+    }
+  </div>
+
+  <div class="mt-8 flex justify-center">
+    <a hlmBtn variant="outline" size="lg" [routerLink]="projectsLink">
+      {{ text.projects.seeAll }} {{ totalCount }} {{ text.projects.projectsCount }}
+      <ng-icon [name]="icon.arrowRight" class="icon-nudge-right" data-icon="inline-end" />
+    </a>
+  </div>
+</section>
