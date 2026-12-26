@@ -1,7 +1,17 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
 import { ImageRevealDirective } from '../../../directives/images/image-reveal/image-reveal.directive';
 import { Project } from '../../../interfaces/projects/project.interface';
+import { ProjectCoverTransitionService } from '../../../services/projects/project-cover-transition/project-cover-transition.service';
 import { thumbnailSrc } from '../../../utilities/images/thumbnail/thumbnail-src.utility';
 
 /** Thumbnail of a project's first screenshot, or its icon on a gradient when it has none. */
@@ -21,4 +31,11 @@ export class ProjectCoverComponent {
     const cover = this.cover();
     return cover ? thumbnailSrc(cover.src) : undefined;
   });
+
+  constructor() {
+    const element: HTMLElement = inject(ElementRef).nativeElement;
+    const transitions = inject(ProjectCoverTransitionService);
+    inject(DestroyRef).onDestroy(() => transitions.remove(element));
+    afterNextRender(() => transitions.add(element, () => this.project().slug));
+  }
 }

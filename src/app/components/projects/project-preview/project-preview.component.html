@@ -1,0 +1,18 @@
+@if (project().clip; as clip) {
+  <video
+    class="layer"
+    [class.is-shown]="isClipShown()"
+    [src]="clip"
+    [muted]="true"
+    [loop]="loops()"
+    autoplay
+    playsinline
+    disablepictureinpicture
+    (playing)="isClipShown.set(true)"
+    (ended)="isClipShown.set(false)"
+  ></video>
+} @else {
+  @for (shot of shots(); track shot; let index = $index) {
+    <img class="layer" [class.is-shown]="index === shotIndex()" [src]="shot" alt="" decoding="async" />
+  }
+}

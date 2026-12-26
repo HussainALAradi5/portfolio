@@ -16,6 +16,12 @@ export const UI_TEXT = {
       liveDemos: 'Live demos',
     },
   },
+  showcase: {
+    label: 'Featured projects',
+    show: 'Show',
+    pause: 'Pause the slideshow',
+    play: 'Play the slideshow',
+  },
   cv: {
     download: 'Download CV',
     preparing: 'Preparing…',

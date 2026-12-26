@@ -2,7 +2,7 @@ import { ProjectStatus } from '../../../enums/projects/project-status.enum';
 import { ProjectTier } from '../../../enums/projects/project-tier.enum';
 import { TechLayer } from '../../../enums/projects/tech-layer.enum';
 import { Project } from '../../../interfaces/projects/project.interface';
-import { PROJECT_IMAGE_BASE } from '../project-paths.constants';
+import { PROJECT_CLIP_BASE, PROJECT_IMAGE_BASE } from '../project-paths.constants';
 
 const IMAGES = `${PROJECT_IMAGE_BASE}/seven-scars`;
 
@@ -16,6 +16,7 @@ export const SEVEN_SCARS_PROJECT: Project = {
   tagline: 'Cinematic 2D action brawler, playable in the browser (beta)',
   domain: 'Game',
   icon: 'lucideSwords',
+  accentHue: 22,
   tier: ProjectTier.Game,
   status: ProjectStatus.InProgress,
   period: '2026',
@@ -44,6 +45,7 @@ export const SEVEN_SCARS_PROJECT: Project = {
     { layer: TechLayer.Data, name: 'Local storage saves' },
   ],
   repositories: [],
+  clip: `${PROJECT_CLIP_BASE}/seven-scars.mp4`,
   links: [{ label: 'Play the beta', url: 'https://hussainalaradi5.github.io/seven-scars-play/' }],
   // The game's logo first (centred on a 16:10 brand background, so it is the card cover), then the store feature
   // graphic and the official key art set from the game's design repository.

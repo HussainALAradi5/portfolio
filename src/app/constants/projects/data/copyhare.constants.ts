@@ -13,6 +13,7 @@ export const COPYHARE_PROJECT: Project = {
   tagline: 'Windows app that takes over copy and paste for drives and Android devices',
   domain: 'Desktop app',
   icon: 'lucideRabbit',
+  accentHue: 33,
   tier: ProjectTier.Desktop,
   status: ProjectStatus.Released,
   period: 'Dec 2026',

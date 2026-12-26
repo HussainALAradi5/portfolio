@@ -13,6 +13,7 @@ export const FUN_TRAVELS_TOUR_PROJECT: Project = {
   tagline: 'Multi-agency travel operations platform',
   domain: 'Travel',
   icon: 'lucidePlane',
+  accentHue: 235,
   tier: ProjectTier.Flagship,
   status: ProjectStatus.Live,
   period: '2026',

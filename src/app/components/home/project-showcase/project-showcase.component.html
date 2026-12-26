@@ -1,0 +1,54 @@
+<section [attr.aria-label]="text.label" class="project-theme" [style.--project-hue]="activeProject().accentHue">
+  <div class="stage" appPointerTilt>
+    <div class="stack">
+      @for (project of projects(); track project.slug; let index = $index) {
+        <a
+          class="slide"
+          [routerLink]="[projectsPath, project.slug]"
+          [attr.aria-label]="project.name"
+          [attr.inert]="depthOf(index) ? '' : null"
+          [class.is-front]="depthOf(index) === 0"
+          [class.is-behind]="isBehindStack(index)"
+          [class.is-leaving]="isLeaving(index)"
+          [style.--depth]="depthOf(index)"
+        >
+          <span class="window">
+            <span class="window-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <app-project-cover [project]="project" />
+          </span>
+          @if (phoneShot(project); as shot) {
+            <img class="phone" [src]="shot" alt="" loading="lazy" decoding="async" />
+          }
+        </a>
+      }
+    </div>
+  </div>
+
+  <div class="mt-4 flex items-start justify-between gap-4">
+    <p class="min-w-0">
+      <span class="block font-semibold tracking-tight">{{ activeProject().name }}</span>
+      <span class="line-clamp-2 min-h-10 text-sm text-muted-foreground">{{ activeProject().tagline }}</span>
+    </p>
+    <div class="flex shrink-0 items-center">
+      @for (project of projects(); track project.slug; let index = $index) {
+        <button
+          type="button"
+          class="dot"
+          [class.is-active]="index === activeIndex()"
+          [attr.aria-label]="text.show + ' ' + project.name"
+          [attr.aria-current]="index === activeIndex() ? 'true' : null"
+          (click)="activeIndex.set(index)"
+        ></button>
+      }
+      <button
+        type="button"
+        class="pause"
+        [attr.aria-label]="isPaused() ? text.play : text.pause"
+        [attr.title]="isPaused() ? text.play : text.pause"
+        (click)="togglePause()"
+      >
+        <ng-icon [name]="isPaused() ? icon.play : icon.pause" size="16" />
+      </button>
+    </div>
+  </div>
+</section>

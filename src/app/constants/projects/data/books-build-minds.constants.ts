@@ -13,6 +13,7 @@ export const BOOKS_BUILD_MINDS_PROJECT: Project = {
   tagline: 'Book catalog, store and library workflow',
   domain: 'Education',
   icon: 'lucideBookOpen',
+  accentHue: 55,
   tier: ProjectTier.Flagship,
   status: ProjectStatus.Completed,
   period: '2026',

@@ -1,9 +1,21 @@
 <article
   hlmCard
+  appPreviewTrigger
+  #preview="appPreviewTrigger"
   class="group/card h-full gap-0 overflow-hidden py-0 transition duration-(--motion-base) ease-(--ease-standard) hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 >
-  <a [routerLink]="detailLink()" class="block" [attr.aria-label]="project().name">
+  <a [routerLink]="detailLink()" class="relative block" [attr.aria-label]="project().name">
     <app-project-cover [project]="project()" [eager]="eager()" />
+    @if (preview.isActive()) {
+      <app-project-preview
+        [project]="project()"
+        [loops]="!preview.isAutomatic"
+        animate.enter="preview-enter"
+        animate.leave="preview-leave"
+      />
+    } @else if (project().clip) {
+      <span class="clip-badge" aria-hidden="true"><ng-icon [name]="icon.play" size="14" /></span>
+    }
   </a>
 
   <div hlmCardHeader class="gap-2 pt-5">

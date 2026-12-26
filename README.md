@@ -20,6 +20,9 @@ Also on every page:
 
 - **Search** with **Ctrl + K** (**⌘ K** on a Mac) or the header button: pages, projects (matched by name, domain and technologies) and actions such as Download CV, Copy email address and switching the theme.
 - **Light and dark themes**, following the system setting until you choose one; switching spreads the new theme in a circle from the toggle.
+- **Moving showcase** in the hero on large screens: a stack of featured projects that leans towards the mouse, with a pause button.
+- **Previews on the cards:** a short silent clip, or the project's screenshots, on hover, on keyboard focus, or when the card is in the middle of a touch screen.
+- **A colour per project** that tints its page, and a cover that grows from the card into the page.
 - **Motion** from one set of tokens in `src/styles.css`: page transitions, hero entrance and counting numbers, sections that fade up as they scroll into view, a highlight that glides between the project filters while the cards rise in one after another, the timeline fill, button presses, arrows that lean on hover and the sun/moon toggle. All of it turns off under the system's reduce-motion setting.
 - **Feedback**: images show a shimmering skeleton until they load, and a short toast at the top right confirms actions such as a CV download or a copied email address, and explains what happened when one fails.
 - **Touch-friendly**: on touch screens every button is at least 44 by 44 px.
@@ -92,7 +95,7 @@ src/app/
 ├── types/ui/               AppIconName (icon names checked at build time)
 ├── interfaces/             projects, experience, skills, command-palette, home, site (one per file)
 ├── services/               projects/project, site/cv-download, ui/{theme,route-progress,command-palette,feedback,clipboard}
-├── directives/             images/image-reveal (skeleton until loaded), motion/count-up
+├── directives/             images/image-reveal (skeleton until loaded), motion/count-up, pointer-tilt, preview-trigger
 ├── middlewares/            guards/projects (unknown slugs go to 404), resolvers/projects (tab titles)
 ├── utilities/              projects, experience/period, command-palette/{filter,shortcut}, routes/page-title, images/thumbnail
 ├── components/
@@ -107,6 +110,7 @@ libs/ui/                    Spartan helm components (button, card, badge, separa
 public/
 ├── files/cv/               the CV behind Download CV
 ├── images/projects/        screenshots per project: <name>.webp and <name>.thumb.webp
+├── videos/projects/        optional card clips: <slug>.mp4, silent, about 6 seconds, under 400 KB
 └── og-image.png, favicon.*, apple-touch-icon.png
 scripts/                    pages (a file per route, link previews, sitemap), images (optimizer), screenshots (README), og (preview card), icons (favicon.ico)
 docs/screenshots/           README screenshots

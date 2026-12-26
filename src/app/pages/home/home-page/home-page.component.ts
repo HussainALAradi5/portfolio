@@ -14,5 +14,8 @@ import { ProjectService } from '../../../services/projects/project/project.servi
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePageComponent {
-  protected readonly allProjects = inject(ProjectService).findAll();
+  private readonly projectService = inject(ProjectService);
+
+  protected readonly allProjects = this.projectService.findAll();
+  protected readonly featuredProjects = this.projectService.findFeatured();
 }
