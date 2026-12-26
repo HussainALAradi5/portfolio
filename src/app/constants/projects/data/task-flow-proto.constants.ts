@@ -13,6 +13,7 @@ export const TASK_FLOW_PROTO_PROJECT: Project = {
   tagline: 'Kanban project boards for teams',
   domain: 'Productivity',
   icon: 'lucideKanban',
+  accentHue: 285,
   tier: ProjectTier.Flagship,
   status: ProjectStatus.Live,
   period: '2026',

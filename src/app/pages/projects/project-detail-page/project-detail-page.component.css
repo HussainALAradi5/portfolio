@@ -1,3 +1,18 @@
 :host {
+  position: relative;
   display: block;
+  isolation: isolate;
+}
+
+/* The project's colour washes over the top of its page and fades out below the header. */
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 38rem;
+  z-index: -1;
+  background:
+    radial-gradient(45rem 26rem at 85% 5%, color-mix(in oklch, var(--primary) 30%, transparent), transparent 70%),
+    radial-gradient(40rem 22rem at 5% 0%, color-mix(in oklch, var(--primary) 16%, transparent), transparent 70%);
+  pointer-events: none;
 }

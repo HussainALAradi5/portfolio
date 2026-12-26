@@ -35,6 +35,7 @@ import { ProjectService } from '../../../services/projects/project/project.servi
   templateUrl: './project-detail-page.component.html',
   styleUrl: './project-detail-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'project-theme', '[style.--project-hue]': 'project()?.accentHue' },
 })
 export class ProjectDetailPageComponent {
   private readonly projectService = inject(ProjectService);

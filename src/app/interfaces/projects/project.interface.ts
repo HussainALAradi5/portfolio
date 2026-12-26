@@ -12,6 +12,8 @@ export interface Project {
   tagline: string;
   domain: string;
   icon: AppIconName;
+  /** OKLCH hue (0 to 360) of the project's own colour; its page is tinted with it. */
+  accentHue: number;
   tier: ProjectTier;
   status: ProjectStatus;
   period: string;
@@ -20,5 +22,7 @@ export interface Project {
   tech: readonly ProjectTech[];
   repositories: readonly ProjectRepository[];
   links: readonly ProjectLink[];
+  /** Short silent clip played on the card; without one the card goes through the screenshots. */
+  clip?: string;
   screenshots: readonly ProjectScreenshot[];
 }

@@ -13,6 +13,7 @@ export const FUN_TRAVELS_TOUR_PROJECT: Project = {
   tagline: 'Multi-agency travel operations platform',
   domain: 'Travel',
   icon: 'lucidePlane',
+  accentHue: 235,
   tier: ProjectTier.Flagship,
   status: ProjectStatus.Live,
   period: '2026',
@@ -28,7 +29,7 @@ export const FUN_TRAVELS_TOUR_PROJECT: Project = {
     'Live notifications over WebSocket and support requests with replies.',
     'Branded PDF and Excel reports generated on the server.',
     'Client DTO mirrors generated from the server source; CI runs tests, type-check, lint and build for each repository, plus 316 live API checks on the server.',
-    'Live demo: the web app on Vercel, the API on Render and the database on Neon, seeded with bookable demo tours; the Android app ships as an APK.',
+    'Live demo: the web app on Vercel, the API on Render and the database on Neon, seeded with bookable demo tours.',
   ],
   tech: [
     { layer: TechLayer.Frontend, name: 'Next.js 16' },
@@ -71,10 +72,6 @@ export const FUN_TRAVELS_TOUR_PROJECT: Project = {
   links: [
     { label: 'Open web app', url: 'https://fun-travels-tour-client.vercel.app' },
     { label: 'API', url: 'https://fun-travels-tour-api.onrender.com/api/tours/catalog' },
-    {
-      label: 'Download Android app',
-      url: 'https://expo.dev/artifacts/eas/gk8X_woGO39agq-bTTbpYPh7LOqAFIt7Jp4CaBMhcv8.apk',
-    },
   ],
   screenshots: [
     { src: `${IMAGES}/home.webp`, caption: 'Public home page' },

@@ -30,6 +30,8 @@
   /* The theme switch is slower on purpose: the reveal is the moment the visitor asked to see. */
   --motion-theme: 700ms;
   --motion-theme-icon: 500ms;
+  /* The hero's stack moves a whole card a long way, so it gets more time than small UI motion. */
+  --motion-showcase: 560ms;
   --motion-stagger: 60ms;
   --motion-list-stagger: 40ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -98,6 +100,20 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.75 0.08 260 / 14%);
   --sidebar-ring: oklch(0.62 0.17 258);
+}
+
+/*
+ * A project's own colour: sets the accent for everything inside from `--project-hue`. Lightness is fixed per mode,
+ * so text on or in the accent keeps its contrast for every hue.
+ */
+.project-theme {
+  --primary: oklch(0.5 0.16 var(--project-hue));
+  --ring: oklch(0.6 0.16 var(--project-hue));
+}
+
+:root.dark .project-theme {
+  --primary: oklch(0.76 0.14 var(--project-hue));
+  --ring: oklch(0.66 0.15 var(--project-hue));
 }
 
 @layer base {
@@ -274,6 +290,13 @@
 
   ::view-transition-new(root) {
     animation: page-enter var(--motion-page) var(--ease-enter) both;
+  }
+
+  /* An opened project's cover grows from its card into the page, or shrinks back. */
+  ::view-transition-group(project-cover) {
+    z-index: 1;
+    animation-duration: var(--motion-page);
+    animation-timing-function: var(--ease-in-out);
   }
 
   /* Theme switch: the new colours spread in a circle from the toggle; the old page stays put underneath. */

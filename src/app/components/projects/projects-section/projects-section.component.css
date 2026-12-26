@@ -33,6 +33,13 @@
   opacity: 1;
 }
 
+/* The smallest phones (320px) have no room for the counts next to the filter names. */
+@media (width < 22.5rem) {
+  .tab-count {
+    display: none;
+  }
+}
+
 /* Grid items wrap each card so the card keeps its own scroll reveal; display grid lets the card fill the row. */
 .card-slot {
   display: grid;

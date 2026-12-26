@@ -16,6 +16,12 @@ export const UI_TEXT = {
       liveDemos: 'Live demos',
     },
   },
+  showcase: {
+    label: 'Featured projects',
+    show: 'Show',
+    pause: 'Pause the slideshow',
+    play: 'Play the slideshow',
+  },
   cv: {
     download: 'Download CV',
     preparing: 'Preparing…',
@@ -32,6 +38,7 @@ export const UI_TEXT = {
     filterLabel: 'Filter projects',
     empty: 'No projects match this filter.',
     viewDetails: 'View details',
+    seeAll: 'See all',
     repositories: 'repositories',
     repository: 'repository',
     project: 'project',

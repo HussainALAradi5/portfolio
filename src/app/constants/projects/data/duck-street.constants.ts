@@ -3,7 +3,7 @@ import { ProjectTier } from '../../../enums/projects/project-tier.enum';
 import { RepositoryRole } from '../../../enums/projects/repository-role.enum';
 import { TechLayer } from '../../../enums/projects/tech-layer.enum';
 import { Project } from '../../../interfaces/projects/project.interface';
-import { PROJECT_IMAGE_BASE } from '../project-paths.constants';
+import { PROJECT_CLIP_BASE, PROJECT_IMAGE_BASE } from '../project-paths.constants';
 
 const IMAGES = `${PROJECT_IMAGE_BASE}/duck-street`;
 
@@ -13,6 +13,7 @@ export const DUCK_STREET_PROJECT: Project = {
   tagline: 'Arcade road-crossing game in the browser',
   domain: 'Game',
   icon: 'lucideGamepad2',
+  accentHue: 95,
   tier: ProjectTier.Game,
   status: ProjectStatus.Live,
   period: 'May 2024, updated 2026',
@@ -34,6 +35,7 @@ export const DUCK_STREET_PROJECT: Project = {
     { layer: TechLayer.Frontend, name: 'CSS' },
   ],
   repositories: [{ role: RepositoryRole.Application, name: 'Duck-Street', stack: 'JavaScript' }],
+  clip: `${PROJECT_CLIP_BASE}/duck-street.mp4`,
   links: [{ label: 'Play the game', url: 'https://hussainalaradi5.github.io/Duck-Street/' }],
   // Captured from the live game; level 2 comes first as the card cover because it shows the most kinds of traffic.
   screenshots: [

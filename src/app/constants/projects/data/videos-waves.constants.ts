@@ -13,6 +13,7 @@ export const VIDEOS_WAVES_PROJECT: Project = {
   tagline: 'Short-video sharing app with a web client, mobile app and admin moderation',
   domain: 'Social media',
   icon: 'lucideClapperboard',
+  accentHue: 350,
   tier: ProjectTier.Flagship,
   status: ProjectStatus.Live,
   period: '2024, rebuilt 2026',

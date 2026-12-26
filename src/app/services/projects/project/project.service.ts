@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { FEATURED_PROJECTS } from '../../../constants/projects/featured-projects.constants';
 import { PROJECTS } from '../../../constants/projects/projects.constants';
 import { ProjectTier } from '../../../enums/projects/project-tier.enum';
 import { ProjectNeighbours } from '../../../interfaces/projects/project-neighbours.interface';
@@ -17,6 +18,10 @@ export class ProjectService {
 
   findAll(): readonly Project[] {
     return this.projects;
+  }
+
+  findFeatured(): readonly Project[] {
+    return FEATURED_PROJECTS;
   }
 
   findByTier(tier?: ProjectTier): readonly Project[] {

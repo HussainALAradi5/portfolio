@@ -13,6 +13,7 @@ export const STUDIUM_PROJECT: Project = {
   tagline: 'Stadium rentals by the hour or full day, with no double bookings',
   domain: 'Sports',
   icon: 'lucideTrophy',
+  accentHue: 145,
   tier: ProjectTier.Flagship,
   status: ProjectStatus.Live,
   period: '2026',

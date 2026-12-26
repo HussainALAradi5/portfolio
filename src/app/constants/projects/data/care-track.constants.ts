@@ -10,6 +10,7 @@ export const CARE_TRACK_PROJECT: Project = {
   tagline: 'Multi-hospital care management platform',
   domain: 'Healthcare',
   icon: 'lucideHeartPulse',
+  accentHue: 200,
   tier: ProjectTier.Flagship,
   status: ProjectStatus.InProgress,
   period: '2026',

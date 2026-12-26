@@ -13,6 +13,7 @@ export const E_CLINIC_PROJECT: Project = {
   tagline: 'Clinic management with a staff workspace, patient portal and Android app',
   domain: 'Healthcare',
   icon: 'lucideStethoscope',
+  accentHue: 170,
   tier: ProjectTier.Flagship,
   status: ProjectStatus.Live,
   period: '2026',

@@ -15,7 +15,7 @@
         @for (tab of filterTabs; track tab.value) {
           <button #trigger [hlmTabsTrigger]="tab.value" [attr.data-filter]="tab.value">
             {{ tab.label }}
-            <span class="ms-1 text-xs text-muted-foreground">{{ tab.projects.length }}</span>
+            <span class="tab-count ms-1 text-xs text-muted-foreground">{{ tab.projects.length }}</span>
           </button>
         }
       </hlm-tabs-list>

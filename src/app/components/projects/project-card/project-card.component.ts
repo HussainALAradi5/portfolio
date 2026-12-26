@@ -13,11 +13,22 @@ import {
 import { ROUTE_PATHS } from '../../../constants/routes/route-paths.constants';
 import { ICON } from '../../../constants/ui/icons.constants';
 import { Project } from '../../../interfaces/projects/project.interface';
+import { PreviewTriggerDirective } from '../../../directives/motion/preview-trigger/preview-trigger.directive';
 import { ProjectCoverComponent } from '../project-cover/project-cover.component';
+import { ProjectPreviewComponent } from '../project-preview/project-preview.component';
 
 @Component({
   selector: 'app-project-card',
-  imports: [RouterLink, NgIcon, HlmBadge, HlmButton, HlmCardImports, ProjectCoverComponent],
+  imports: [
+    RouterLink,
+    NgIcon,
+    HlmBadge,
+    HlmButton,
+    HlmCardImports,
+    ProjectCoverComponent,
+    ProjectPreviewComponent,
+    PreviewTriggerDirective,
+  ],
   templateUrl: './project-card.component.html',
   styleUrl: './project-card.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

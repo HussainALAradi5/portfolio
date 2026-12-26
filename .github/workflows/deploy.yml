@@ -38,10 +38,11 @@ jobs:
         run: npx ng test --watch=false
 
       # The site is served from https://<user>.github.io/<repo>/, so the base href is the repo name.
+      # npm run build also writes a real page per route, link-preview pictures and the sitemap (scripts/pages).
       - name: Build
-        run: npx ng build --base-href "/${{ github.event.repository.name }}/"
+        run: npm run build -- --base-href "/${{ github.event.repository.name }}/"
 
-      # GitHub Pages has no rewrites: serving index.html as 404.html lets deep links like /projects/e-clinic load the app.
+      # Addresses without a page of their own load the app, which shows its Page not found screen.
       - name: Single-page app fallback
         run: cp dist/portfolio/browser/index.html dist/portfolio/browser/404.html
 

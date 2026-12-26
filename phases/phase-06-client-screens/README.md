@@ -36,7 +36,7 @@ A home page that shows everything, pages for projects, experience and skills, an
 - [x] Command palette (`components/layout/command-palette/`, commands from `services/ui/command-palette/`, matching in `utilities/command-palette/`): Ctrl + K, Cmd + K or the header search button opens a search over pages, projects (with their technologies) and actions (Download CV, switch theme); arrows, Enter and Escape work, with combobox and listbox roles
 
 ## Acceptance criteria
-- All nine projects open from the home page and from search.
+- Every project opens from the projects page and from search; the six on the CV also open from the home page.
 - Experience and skills match the CV.
 - No action appears twice on a page.
 - Desktop and 375px widths work in light and dark themes.
